@@ -1,0 +1,12 @@
+const fs=require('node:fs');const path=require('node:path');
+const p=process.argv[2];const report=JSON.parse(fs.readFileSync(p,'utf8'));
+const expected='https://atlantacoder.github.io/'+process.env.SITE+'/';
+if(report.requestedUrl!==expected||new URL(report.finalDisplayedUrl||report.finalUrl).origin!==new URL(expected).origin)throw Error('Target mismatch');
+const score=id=>typeof report.categories[id]?.score==='number'?Math.round(report.categories[id].score*100):null;
+const metric=id=>report.audits[id]?.numericValue??null;
+const scores=Object.fromEntries(['performance','accessibility','best-practices','seo'].map(id=>[id,score(id)]));
+const metrics=Object.fromEntries(['largest-contentful-paint','cumulative-layout-shift','total-blocking-time','first-contentful-paint','speed-index'].map(id=>[id,metric(id)]));
+const result={site:process.env.SITE,url:expected,version:report.lighthouseVersion,fetchTime:report.fetchTime,formFactor:report.configSettings.formFactor,throttlingMethod:report.configSettings.throttlingMethod,scores,metrics,runtimeError:report.runtimeError?.code||null};
+fs.writeFileSync(path.join(path.dirname(p),'summary.json'),JSON.stringify(result,null,2));
+console.log('LIGHTHOUSE_RESULT '+JSON.stringify(result));
+if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## '+process.env.SITE+' — mobile\n\n'+Object.entries(scores).map(([k,v])=>'- '+k+': '+(v??'not calculated')).join('\n')+'\n\nNot a field INP measurement. A noindex demo will not obtain a production SEO score.\n');

@@ -1,0 +1,1 @@
+{"name":"rostov-hosted-quality-audit","private":true,"version":"1.0.0","description":"Isolated read-only QA tooling","devDependencies":{"lighthouse":"13.9.1"}}

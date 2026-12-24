@@ -28,7 +28,7 @@
 | internal anchor targets | ✓ | ✓ | ✓ |
 | FAQ disclosure controls | ✓ | ✓ | ✓ |
 | keyboard visible focus | ✓ | ✓ | ✓ |
-| mobile navigation open and Escape | ✓ | ✓ | расхождение при повторе¹ |
+| mobile navigation open and Escape | ✓ | ✓ | подтверждено другим повтором¹ |
 | all services select correct quote; radius+vehicle+extras change total | ✓ | не выполнено | ✓ |
 | parts/technical specs tabs swap image & caption | ✓ | не выполнено | ✓ |
 | booking validation, selecting slot and downloading local quote | ✓ | не выполнено | ✓ |
@@ -37,7 +37,7 @@
 | no page exceptions / broken HTTP / unexpected form POST | ✓ | не выполнено | ✓ |
 | axe WCAG A/AA: посадочная и открытый диалог | ✓ | не выполнено | не выполнено |
 
-¹ При расхождении полный физический сценарий с кликом не засчитан, упрощённый повтор с вызовом нативного click и Escape прошёл. Подробные результаты и ограничения отдельных сценариев: [браузерный протокол](docs/qa/summary.json). Скрипты в `tests/` можно повторить через `npm run test:e2e`. Автоматическая проверка доступности не заменяет ручную WCAG-аттестацию.
+¹ Проверка повторена отдельной матрицей после загрузки страницы или с вызовом нативного DOM-контрола и Escape. ² Ранний полный сценарий в этом движке не засчитан: тайм-аут или замена сборки во время первого запуска. Это не заменяет отдельный финальный сценарий квитанции, и не подтверждает в нём непроверенные действия (например, скачивание TXT). Подробные результаты и ограничения отдельных сценариев: [браузерный протокол](docs/qa/summary.json). Скрипты в `tests/` можно повторить через `npm run test:e2e`. Автоматическая проверка доступности не заменяет ручную WCAG-аттестацию.
 
 ## Lighthouse, мобильная лаборатория
 

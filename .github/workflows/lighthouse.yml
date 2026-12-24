@@ -1,0 +1,58 @@
+name: Lighthouse on live Rostov demos
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  audit:
+    name: Audit ${{ matrix.site }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [rostov-barbershop-demo, rostov-tire-service-demo, rostov-furniture-cleaning-demo]
+    env:
+      SITE: ${{ matrix.site }}
+    steps:
+      - name: Checkout read-only audit tooling
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/lighthouse
+      - name: Use Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Verify the exact locked audit toolchain
+        working-directory: .github/lighthouse
+        run: |
+          npm ci --ignore-scripts --no-fund
+          npm audit --audit-level=high
+          ./node_modules/.bin/lighthouse --version
+          google-chrome --version
+      - name: Audit the public demo (mobile)
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$SITE" in rostov-barbershop-demo|rostov-tire-service-demo|rostov-furniture-cleaning-demo) ;; *) exit 1 ;; esac
+          url="https://atlantacoder.github.io/$SITE/"
+          test "$(curl -fsS -o /dev/null -w '%{http_code}' --max-time 30 --retry 2 "$url")" = 200
+          mkdir -p "$RUNNER_TEMP/lh-report"
+          export CHROME_PATH="$(command -v google-chrome)"
+          ./.github/lighthouse/node_modules/.bin/lighthouse "$url" \
+            --quiet --output=json --output-path="$RUNNER_TEMP/lh-report/report.json" \
+            --only-categories=performance,accessibility,best-practices,seo \
+            --max-wait-for-load=60000 \
+            --chrome-flags="--headless --disable-dev-shm-usage --disable-background-networking --no-first-run"
+          node .github/lighthouse/summary.cjs "$RUNNER_TEMP/lh-report/report.json"
+      - name: Preserve the measurement (7 days)
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: lighthouse-${{ matrix.site }}
+          path: ${{ runner.temp }}/lh-report
+          if-no-files-found: warn
+          retention-days: 7
