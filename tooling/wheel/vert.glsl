@@ -1,0 +1,3 @@
+attribute vec3 ap,an; attribute float am; uniform vec2 angle, fit; uniform float explosion; varying vec3 p,n,lp;varying float m;
+vec3 camera(vec3 a){float cy=cos(angle.x),sy=sin(angle.x),cx=cos(angle.y),sx=sin(angle.y);vec3 b=vec3(cy*a.x+sy*a.z,a.y,-sy*a.x+cy*a.z);return vec3(b.x,cx*b.y-sx*b.z,sx*b.y+cx*b.z);}
+void main(){float groupId=floor(am/16.);vec3 position=ap;position.z+=explosion*(groupId<.5?1.18:(groupId<1.5?-.05:-1.32));p=camera(position);n=camera(an);lp=ap;m=mod(am,16.); float w=1.0-p.z*.127;gl_Position=vec4(p.xy*fit,-p.z*.34,w);}
