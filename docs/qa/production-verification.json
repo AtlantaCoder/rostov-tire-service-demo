@@ -1,0 +1,53 @@
+{
+  "site": "https://atlantacoder.github.io/rostov-tire-service-demo/",
+  "deployedCommit": "9f48910dbb61248d7ee189498369400857135b47",
+  "pagesWorkflow": "https://github.com/AtlantaCoder/rostov-tire-service-demo/actions/runs/51564540022",
+  "projectE2E": [
+    "Running 9 tests using 1 worker",
+    "  9 passed (19.6s)"
+  ],
+  "comparison": "Каждый проверенный HTTP-ответ совпал с локальной сборкой указанного коммита, включая корень и повторное получение страницы.",
+  "httpResponsesChecked": 22,
+  "checkedPaths": [
+    "/",
+    "reload",
+    "assets/brake.webp",
+    "assets/logo.svg",
+    "assets/map.svg",
+    "assets/rim.webp",
+    "assets/torque-display.woff2",
+    "assets/tread.webp",
+    "assets/wheel-exploded.webp",
+    "assets/wheel-markings.png",
+    "assets/wheel-mesh.bin",
+    "assets/wheel-og.jpg",
+    "assets/wheel-poster.webp",
+    "assets/wheel-turntable.webp",
+    "assets/wheel.js",
+    "index.html",
+    "js/app.js",
+    "js/pricing.js",
+    "licenses/Oswald-OFL.txt",
+    "robots.txt",
+    "sitemap.xml",
+    "styles.css"
+  ],
+  "reloadInChrome": {
+    "version": "161.0.8219.4",
+    "firstHttp": 200,
+    "reloadHttp": 200,
+    "sameHeading": true,
+    "pageErrors": 0,
+    "failedResources": 0,
+    "externalRequests": 0
+  },
+  "httpHeadersFromRoot": {
+    "Content-Security-Policy": null,
+    "X-Frame-Options": null,
+    "X-Content-Type-Options": null,
+    "Strict-Transport-Security": "max-age=31556952",
+    "Referrer-Policy": null,
+    "Permissions-Policy": null,
+    "Cross-Origin-Opener-Policy": null
+  }
+}

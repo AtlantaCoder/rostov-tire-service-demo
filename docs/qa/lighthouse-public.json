@@ -1,0 +1,30 @@
+{
+  "site": "rostov-tire-service-demo",
+  "url": "https://atlantacoder.github.io/rostov-tire-service-demo/",
+  "version": "13.9.1",
+  "fetchTime": "2026-12-24T10:30:52.727Z",
+  "formFactor": "mobile",
+  "throttlingMethod": "simulate",
+  "scores": {
+    "performance": 72,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66
+  },
+  "metrics": {
+    "largest-contentful-paint": 1378.221,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 2020,
+    "first-contentful-paint": 1012.221,
+    "speed-index": 1489.4899091524526
+  },
+  "runtimeError": null,
+  "run": "https://github.com/AtlantaCoder/rostov-tire-service-demo/actions/runs/51566055461",
+  "artifactId": 17758134472,
+  "artifactDigest": "sha256:bd82e92f893d93fb72aa0b1fd7c1ed85b7ea7279113d4f977e9f3b6598acb754",
+  "artifactURL": "https://github.com/AtlantaCoder/rostov-tire-service-demo/actions/runs/51566055461/artifacts/17758134472",
+  "deployedCommit": "9f48910dbb61248d7ee189498369400857135b47",
+  "seoFailedAudits": [
+    "is-crawlable"
+  ]
+}
